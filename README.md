@@ -57,8 +57,4 @@ Open http://localhost:8000 in a browser. No backend, database server, or externa
 
 ## Limitations
 
-The application is a browser-based prototype. LocalStorage is specific to the browser and site, and may be cleared by the user. It does not offer shared server storage, authentication, or encrypted storage. Do not enter confidential information. JSON/XML export is supported; loading a form uses the saved local browser definitions rather than importing external JSON/XML files.
-
-## Repository preparation
-
-The original interface and functionality were retained. Filenames were cleaned up and targeted fixes were made to XML saving, CSV parsing, text escaping and form feedback. The original sample text dataset had no documented source, so a neutral synthetic sample CSV was added for public demonstration instead.
+The application is a browser-based prototype. LocalStorage is specific to the browser and site, and may be cleared by the user. It does not offer shared server storage, authentication, or encrypted storage. 
