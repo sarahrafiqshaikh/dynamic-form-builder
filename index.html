@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Form Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="message" class="message hidden" role="status" aria-live="polite"></div>
+    <div id="formCreator" class="container">
+        <h1>Create a form with fields</h1>
+        
+        <input type="text" id="formTitle" class="form-title" placeholder="Enter Form Title" required>
+        
+        <div class="button-group">
+            <button onclick="addRow()">Add Row</button>
+            <div class="save-dropdown">
+                <button onclick="toggleSaveOptions()" class="save-btn">Save As</button>
+                <div id="saveOptions" class="save-options hidden">
+                    <button onclick="saveJSON()">Save as JSON</button>
+                    <button onclick="saveXML()">Save as XML</button>
+                </div>
+            </div>
+            <button onclick="showLoadScreen()">Load Form</button>
+            <button onclick="generateForm()">Generate Form</button>
+            <div class="file-input-container">
+                <label for="csvFileInput" class="file-input-label">Import CSV</label>
+                <input type="file" id="csvFileInput" accept=".csv" onchange="handleCSVUpload(this)">
+                <span id="csvFilename" class="csv-filename"></span>
+            </div>
+        </div>
+
+        <table id="fieldTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Mandatory</th>
+                    <th>Options</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+
+        
+        <div id="csvPreview" class="csv-preview hidden">
+            <h3>CSV Data Preview</h3>
+            <div class="table-container">
+                <table id="csvTable"></table>
+            </div>
+        </div>
+    </div>
+
+    <div id="generatedForm" class="container hidden">
+        <h2 id="generatedFormTitle"></h2>
+        
+        <div id="formFields" class="generated-form"></div>
+        
+        <div class="button-group">
+            <button onclick="saveFormData()">Save</button>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="submissionsTable" class="submissions-table"></div>
+    </div>
+
+    <div id="loadForm" class="container hidden">
+        <h2>Load an existing form</h2>
+        
+        <div class="button-group">
+            <select id="existingForms">
+                <option value="">Select existing form:</option>
+            </select>
+            <button onclick="loadExistingForm()">Load Form</button>
+            <button onclick="cancelLoad()">Back</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

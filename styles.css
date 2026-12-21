@@ -1,0 +1,282 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    position: relative;
+    flex-wrap: wrap;  
+}
+
+button {
+    padding: 8px 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    height: 35px;           
+    line-height: 1;        
+    vertical-align: middle; 
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.delete-btn {
+    background-color: #f44336;
+}
+
+.delete-btn:hover {
+    background-color: #da190b;
+}
+
+.save-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.save-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    min-width: 120px;
+}
+
+.save-options button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    border: none;
+    background: none;
+    color: #333;
+    cursor: pointer;
+    height: 35px;
+    line-height: 1;
+}
+
+.save-options button:hover {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.form-title {
+    width: 50%;
+    margin: 0 auto 20px;
+    display: block;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f2f2f2;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.generated-form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.message {
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+    text-align: center;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+    white-space: pre-line;
+}
+
+.message.error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.message.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.hidden {
+    opacity: 0;
+    display: none !important;
+}
+
+.mandatory-field {
+    border-color: #ff4444;
+    background-color: #fff8f8;
+}
+
+.mandatory-label::after {
+    content: ' *';
+    color: #ff4444;
+}
+
+.mandatory-input {
+    border-left: 3px solid #ff4444;
+}
+
+.invalid-input {
+    border-color: #ff4444;
+    background-color: #fff8f8;
+}
+
+.invalid-input:focus {
+    outline-color: #ff4444;
+}
+
+.invalid-input:hover::after {
+    content: attr(title);
+    position: absolute;
+    background: #ff4444;
+    color: white;
+    padding: 5px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.submissions-table {
+    margin-top: 20px;
+}
+
+.error-text {
+    display: block;
+    color: #ff4444;
+    font-size: 0.8em;
+    margin-top: 4px;
+    font-weight: normal;
+}
+
+.phone-input {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.phone-input select {
+    width: 80px;
+}
+
+.phone-format-hint {
+    font-size: 0.8em;
+    color: #666;
+    margin-top: 4px;
+}
+
+.csv-preview {
+    margin-top: 20px;
+}
+
+.file-input-container {
+    width: 100%;            
+    display: flex;          
+    justify-content: center; 
+    margin-top: 10px;       
+}
+
+#csvFileInput {
+    display: none;
+}
+
+.file-input-label {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    height: 35px;          
+    line-height: 1;        
+    vertical-align: middle; 
+}
+
+.file-input-label:hover {
+    background-color: #45a049;
+}
+
+.csv-filename {
+    margin-left: 10px;
+    font-size: 0.9em;
+    color: #666;
+}
+/* Keep application feedback visible across screens. */
+#message { max-width: 1000px; margin: 10px auto; }

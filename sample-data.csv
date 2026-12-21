@@ -1,0 +1,5 @@
+item,category,quantity,available
+Notebook,Stationery,5,True
+Pencil,Stationery,12,True
+"Storage box, small",Supplies,3,False
+Desk mat,Accessories,2,True
